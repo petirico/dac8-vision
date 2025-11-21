@@ -3,6 +3,7 @@ import pandas as pd
 from datetime import datetime
 from services.scanner import Scanner
 from services.report_generator import generate_pdf_report
+from utils.graph_viz import create_network_graph
 import config
 
 # Page config
@@ -269,10 +270,6 @@ def main():
         else:
             st.info("Aucune transaction trouvée.")
         
-from utils.graph_viz import create_network_graph
-
-# ... (previous code)
-
         # === DEGREE 2 ANALYSIS (if applicable) ===
         if scan_depth == 2 and results.get('degree_2_data'):
             st.header("🕸️ Analyse Degré 2 (Relations indirectes)")
